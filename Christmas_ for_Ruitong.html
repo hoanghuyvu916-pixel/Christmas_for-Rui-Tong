@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas to 刘芮彤</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+SC:wght@400;700&display=swap');
+
+        /* --- 全局设置 --- */
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+            background: linear-gradient(to bottom, #0f172a, #1e293b, #334155);
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        /* 全屏雪花画布，层级最低 */
+        #snowCanvas {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;
+        }
+
+        /* 主容器，层级较高 */
+        .container {
+            position: relative; z-index: 10; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; min-height: 100vh;
+            color: white; perspective: 1000px; padding: 20px;
+        }
+
+        /* --- 磨砂玻璃卡片 --- */
+        .card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            padding: 40px 50px; border-radius: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            text-align: center; transform-style: preserve-3d;
+            animation: floatCard 8s ease-in-out infinite;
+            max-width: 450px; width: 90%;
+            position: relative; /* 确保卡片内的绝对定位元素以卡片为基准 */
+        }
+
+        /* =========================================
+           🌟 核心升级：图片动态化容器 🌟
+        ========================================= */
+        .image-wrapper {
+            position: relative; /* 关键：作为内部动态元素的定位基准 */
+            width: fit-content;
+            margin: 0 auto 25px auto;
+            border-radius: 15px;
+            /* 给整张图片加一个动态的金色光晕 */
+            box-shadow: 0 10px 30px rgba(255, 223, 128, 0.3);
+            animation: imageGlow 4s ease-in-out infinite alternate;
+        }
+
+        /* 静态图片底图 */
+        .real-tree-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            position: relative; z-index: 1; /* 图片在最底层 */
+        }
+
+        /* --- 动态装饰：闪烁灯光 --- */
+        .anim-light {
+            position: absolute; z-index: 2; /* 在图片上层 */
+            width: 8px; height: 8px; border-radius: 50%;
+            background: radial-gradient(circle, #fff, transparent); /* 柔和的光点 */
+            filter: blur(1px);
+            animation: twinkleLight 1.5s ease-in-out infinite alternate;
+        }
+        /* 不同颜色的光 */
+        .light-gold { box-shadow: 0 0 10px 2px #ffd700; background: #ffd700; }
+        .light-red { box-shadow: 0 0 10px 2px #ff4d4d; background: #ff4d4d; }
+        .light-warm { box-shadow: 0 0 10px 2px #ffcc99; background: #ffcc99; }
+
+        /* --- 动态装饰：顶部星辉 --- */
+        .star-shine {
+            position: absolute; z-index: 3;
+            top: -5%; left: 50%; transform: translateX(-50%);
+            width: 60px; height: 60px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.6) 0%, transparent 70%);
+            filter: blur(5px);
+            animation: starPulse 2s ease-in-out infinite alternate;
+        }
+
+
+        /* --- 文字排版 --- */
+        h1 { font-family: 'Great Vibes', cursive; font-size: 3rem; margin: 0 0 5px 0; color: #fef08a; text-shadow: 0 0 15px rgba(254, 240, 138, 0.6); }
+        h2 { font-size: 1.2rem; margin: 5px 0 15px 0; font-weight: 400; letter-spacing: 3px; opacity: 0.8; color: #e2e8f0; }
+        .name { font-family: 'Great Vibes', cursive; font-size: 4.2rem; font-weight: normal; color: #fff; display: inline-block; margin: 10px 0 25px 0; text-shadow: 0 0 30px rgba(255, 215, 0, 0.7), 0 0 10px rgba(255, 255, 255, 0.9); animation: heartbeat 2.5s infinite ease-in-out; }
+        .message { margin-top: 10px; font-size: 1.05rem; line-height: 1.9; color: #cbd5e1; font-weight: 400; }
+        button { margin-top: 35px; padding: 12px 40px; border: none; border-radius: 50px; background: linear-gradient(135deg, #991b1b, #dc2626); color: white; font-size: 1.1rem; cursor: pointer; box-shadow: 0 8px 20px rgba(153, 27, 27, 0.4); transition: all 0.3s ease; outline: none; letter-spacing: 1px; position: relative; z-index: 20; }
+        button:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 12px 30px rgba(220, 38, 38, 0.5); background: linear-gradient(135deg, #dc2626, #ef4444); }
+
+        /* --- 动画定义 --- */
+        @keyframes floatCard { 0%, 100% { transform: translateY(0) rotateX(0deg); } 50% { transform: translateY(-12px) rotateX(1.5deg); } }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); text-shadow: 0 0 40px rgba(255, 215, 0, 0.9), 0 0 15px rgba(255, 255, 255, 1); } }
+        /* 新增：图片整体呼吸光晕 */
+        @keyframes imageGlow { 0% { box-shadow: 0 10px 30px rgba(255, 223, 128, 0.3); } 100% { box-shadow: 0 15px 50px rgba(255, 223, 128, 0.6); } }
+        /* 新增：灯光闪烁 */
+        @keyframes twinkleLight { 0% { opacity: 0.4; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.3); box-shadow: 0 0 15px currentColor; } }
+        /* 新增：顶部星辉脉冲 */
+        @keyframes starPulse { 0% { opacity: 0.5; transform: translateX(-50%) scale(1); } 100% { opacity: 1; transform: translateX(-50%) scale(1.2); } }
+
+        @media (max-width: 600px) { .card { padding: 30px 25px; width: 88%; } h1 { font-size: 2.5rem; } .name { font-size: 3.2rem; margin: 5px 0 20px 0; } }
+    </style>
+</head>
+<body>
+
+    <canvas id="snowCanvas"></canvas>
+
+    <div class="container">
+        <div class="card">
+            <div class="image-wrapper">
+                <img src="image_0.png" alt="Decorated Christmas Tree" class="real-tree-img">
+                
+                <div class="star-shine"></div>
+
+                <div class="anim-light light-gold" style="top: 22%; left: 40%; animation-delay: 0s;"></div>
+                <div class="anim-light light-gold" style="top: 35%; left: 25%; animation-delay: 0.5s;"></div>
+                <div class="anim-light light-gold" style="top: 55%; left: 65%; animation-delay: 1.2s;"></div>
+                <div class="anim-light light-red" style="top: 45%; left: 35%; animation-delay: 0.8s;"></div>
+                <div class="anim-light light-red" style="top: 68%; left: 75%; animation-delay: 0.2s;"></div>
+                <div class="anim-light light-warm" style="top: 30%; left: 58%; animation-delay: 1.5s;"></div>
+                <div class="anim-light light-warm" style="top: 75%; left: 30%; animation-delay: 0.7s;"></div>
+                <div class="anim-light light-warm" style="top: 85%; left: 50%; animation-delay: 1s;"></div>
+            </div>
+            <h1>Merry Christmas</h1>
+            <h2>To My Dearest</h2>
+            <div class="name">芮 彤</div>
+            
+            <div class="message">
+                <p>星光点点，雪花漫漫，</p>
+                <p>所有的风景都不及你眉眼。</p>
+                <p>宝宝，圣诞快乐，不止今天。</p>
+            </div>
+
+            <button onclick="playMusic()">点击接收圣诞心意 🎁</button>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://music.163.com/song/media/outer/url?id=1330999045.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // --- 雪花和音乐脚本保持不变 ---
+        const canvas = document.getElementById('snowCanvas'); const ctx = canvas.getContext('2d'); let width = window.innerWidth; height = window.innerHeight; canvas.width = width; canvas.height = height; const snowflakes = [];
+        function createSnowflake() { return { x: Math.random() * width, y: Math.random() * -50, radius: Math.random() * 3 + 1.5, speed: Math.random() * 1.5 + 0.5, wind: Math.random() * 0.8 - 0.4, opacity: Math.random() * 0.4 + 0.3 }; }
+        for (let i = 0; i < 160; i++) { snowflakes.push(createSnowflake()); snowflakes[i].y = Math.random() * height; }
+        function drawSnow() { ctx.clearRect(0, 0, width, height); for (let flake of snowflakes) { ctx.beginPath(); let gradient = ctx.createRadialGradient(flake.x, flake.y, 0, flake.x, flake.y, flake.radius); gradient.addColorStop(0, `rgba(255, 255, 255, ${flake.opacity})`); gradient.addColorStop(0.8, `rgba(230, 240, 255, ${flake.opacity * 0.5})`); gradient.addColorStop(1, `rgba(255, 255, 255, 0)`); ctx.fillStyle = gradient; ctx.arc(flake.x, flake.y, flake.radius * 1.2, 0, Math.PI * 2); ctx.fill(); } moveSnow(); requestAnimationFrame(drawSnow); }
+        function moveSnow() { for (let flake of snowflakes) { flake.y += flake.speed; flake.x += flake.wind; if (flake.y > height) { flake.y = -5; flake.x = Math.random() * width; } } }
+        window.addEventListener('resize', () => { width = window.innerWidth; height = window.innerHeight; canvas.width = width; canvas.height = height; }); drawSnow();
+        function playMusic() { const music = document.getElementById('bgMusic'); const button = document.querySelector('button'); if (music.paused) { music.play().then(() => { button.innerHTML = "🎵 圣诞乐章奏响中..."; button.style.background = "linear-gradient(135deg, #166534, #14532d)"; button.style.boxShadow = "0 12px 25px rgba(22, 101, 52, 0.6)"; for(let i=0; i<60; i++) snowflakes.push(createSnowflake()); }).catch(error => { alert("请检查浏览器音频权限，或再次点击尝试~"); }); } else { music.pause(); button.innerHTML = "点击接收圣诞心意 🎁"; button.style.background = "linear-gradient(135deg, #991b1b, #dc2626)"; } }
+    </script>
+</body>
+</html>
